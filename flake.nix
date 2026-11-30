@@ -67,7 +67,6 @@
               nvim-treesitter-textobjects
               render-markdown-nvim
               smart-splits-nvim
-              stay-centered-nvim
               which-key-nvim
               SchemaStore-nvim
             ];

@@ -66,6 +66,15 @@ local function toggle_numbers()
   vim.wo.relativenumber = not enabled
 end
 
+-- 999 keeps the cursor centred (see options.lua); 10 leaves room to see around it
+local CENTERED_SCROLLOFF = 999
+local PLAIN_SCROLLOFF = 10
+
+local function toggle_centered()
+  local centered = vim.o.scrolloff == CENTERED_SCROLLOFF
+  vim.o.scrolloff = centered and PLAIN_SCROLLOFF or CENTERED_SCROLLOFF
+end
+
 map("n", "<leader>ud", function()
   require("diagnostics").toggle()
 end, { desc = "Toggle diagnostics" })
@@ -82,6 +91,7 @@ end, { desc = "Toggle treesitter" })
 map("n", "<leader>us", "<cmd>set spell!<CR>", { desc = "Toggle spelling" })
 map("n", "<leader>uw", "<cmd>set wrap!<CR>", { desc = "Toggle wrap" })
 map("n", "<leader>uc", toggle_conceal, { desc = "Toggle conceal level" })
+map("n", "<leader>uC", toggle_centered, { desc = "Toggle centered scrolling" })
 
 -- Terminal --------------------------------------------------------------------
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })

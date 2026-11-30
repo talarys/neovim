@@ -41,7 +41,6 @@ linters and CLI tools.
 | `flash-nvim` | Search/jump motions |
 | `noice-nvim` | Command line and message UI |
 | `smart-splits-nvim` | Window navigation |
-| `stay-centered-nvim` | Keeps cursor centered while scrolling |
 | `which-key-nvim` | Keymap discovery |
 | `auto-session` | Session save/restore |
 | `lze` | Lazy loading |
@@ -182,7 +181,7 @@ Inside Diffview:
 | `<leader>ul` | Line and relative numbers (together) |
 | `<leader>uh` / `<leader>uT` | Inlay hints / treesitter |
 | `<leader>us` / `<leader>uw` / `<leader>uc` | Spelling / wrap / conceal |
-| `<leader>um` / `<leader>uC` | Markdown rendering / stay-centered |
+| `<leader>um` / `<leader>uC` | Markdown rendering / centered scrolling |
 | `<leader>uD` / `<leader>un` | Dim / dismiss notifications |
 
 ### Sessions

@@ -19,7 +19,6 @@ return {
   { import = "plugins.noice" },
   { import = "plugins.smart-splits" },
   { import = "plugins.snacks" },
-  { import = "plugins.stay-centered" },
   { import = "plugins.treesitter-textobjects" },
   { import = "plugins.which-key" },
 }

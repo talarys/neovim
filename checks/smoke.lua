@@ -42,10 +42,7 @@ local function run()
   vim.api.nvim_exec_autocmds("User", { pattern = "DeferredUIEnter" })
   check(
     wait(function()
-      return loaded("heirline")
-        and loaded("which-key")
-        and loaded("mini.bracketed")
-        and loaded("stay-centered")
+      return loaded("heirline") and loaded("which-key") and loaded("mini.bracketed")
     end),
     "deferred UI plugins did not load"
   )
@@ -57,10 +54,8 @@ local function run()
     "mini.bracketed undo mappings are missing (undo.suffix = \"u\")"
   )
 
-  check(
-    loaded("stay-centered") and require("stay-centered").cfg.enabled,
-    "stay-centered is not active after startup"
-  )
+  check(vim.o.scrolloff == 999, "scrolloff should start centred (999)")
+  check(vim.fn.maparg("<leader>uC", "n") ~= "", "the <leader>uC toggle is missing")
 
   -- treesitter for a filetype whose highlighting only comes from our autocmd
   vim.cmd.edit(scratch_file("yaml"))
